@@ -1,0 +1,1550 @@
+<!DOCTYPE html>
+<html lang="he" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Nexify - בניית אתרים מקצועית</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        /* משתנים ועיצוב כללי */
+        :root {
+            --primary: #0a0a0a;
+            --secondary: #1a1a1a;
+            --accent: #00ff9d;
+            --text: #ffffff;
+            --text-secondary: #b0b0b0;
+            --card-bg: rgba(30, 30, 30, 0.7);
+            --gradient: linear-gradient(135deg, #0a0a0a 0%, #1a1a1a 100%);
+            --shadow: 0 10px 30px rgba(0, 255, 157, 0.1);
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+
+        html {
+            scroll-behavior: smooth;
+        }
+
+        body {
+            background: var(--gradient);
+            color: var(--text);
+            line-height: 1.6;
+            overflow-x: hidden;
+        }
+
+        .container {
+            width: 90%;
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 20px;
+        }
+
+        section {
+            padding: 100px 0;
+        }
+
+        h1, h2, h3, h4 {
+            margin-bottom: 20px;
+            line-height: 1.2;
+        }
+
+        h1 {
+            font-size: 3.5rem;
+            background: linear-gradient(90deg, var(--accent), #ffffff);
+            -webkit-background-clip: text;
+            background-clip: text;
+            color: transparent;
+            margin-bottom: 20px;
+        }
+
+        h2 {
+            font-size: 2.5rem;
+            text-align: center;
+            margin-bottom: 50px;
+            position: relative;
+        }
+
+        h2::after {
+            content: '';
+            position: absolute;
+            bottom: -15px;
+            right: 50%;
+            transform: translateX(50%);
+            width: 80px;
+            height: 3px;
+            background: var(--accent);
+        }
+
+        p {
+            margin-bottom: 20px;
+            color: var(--text-secondary);
+        }
+
+        .btn {
+            display: inline-block;
+            padding: 12px 30px;
+            background: transparent;
+            color: var(--accent);
+            border: 2px solid var(--accent);
+            border-radius: 30px;
+            text-decoration: none;
+            font-weight: 600;
+            transition: all 0.3s ease;
+            cursor: pointer;
+            text-align: center;
+        }
+
+        .btn:hover {
+            background: var(--accent);
+            color: var(--primary);
+            transform: translateY(-3px);
+            box-shadow: var(--shadow);
+        }
+
+        .btn-primary {
+            background: var(--accent);
+            color: var(--primary);
+        }
+
+        .btn-primary:hover {
+            background: transparent;
+            color: var(--accent);
+        }
+
+        .card {
+            background: var(--card-bg);
+            border-radius: 15px;
+            padding: 30px;
+            box-shadow: var(--shadow);
+            backdrop-filter: blur(10px);
+            border: 1px solid rgba(255, 255, 255, 0.1);
+            transition: transform 0.3s ease, box-shadow 0.3s ease;
+        }
+
+        .card:hover {
+            transform: translateY(-10px);
+            box-shadow: 0 15px 40px rgba(0, 255, 157, 0.2);
+        }
+
+        /* ניווט */
+        header {
+            position: fixed;
+            top: 0;
+            width: 100%;
+            z-index: 1000;
+            background: rgba(10, 10, 10, 0.9);
+            backdrop-filter: blur(10px);
+            padding: 20px 0;
+            transition: all 0.3s ease;
+        }
+
+        header.scrolled {
+            padding: 15px 0;
+            box-shadow: 0 5px 20px rgba(0, 0, 0, 0.5);
+        }
+
+        .nav-container {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .logo {
+            font-size: 1.8rem;
+            font-weight: 700;
+            color: var(--accent);
+            text-decoration: none;
+        }
+
+        .nav-links {
+            display: flex;
+            list-style: none;
+        }
+
+        .nav-links li {
+            margin-left: 30px;
+        }
+
+        .nav-links a {
+            color: var(--text);
+            text-decoration: none;
+            font-weight: 500;
+            transition: color 0.3s ease;
+            position: relative;
+        }
+
+        .nav-links a::after {
+            content: '';
+            position: absolute;
+            bottom: -5px;
+            right: 0;
+            width: 0;
+            height: 2px;
+            background: var(--accent);
+            transition: width 0.3s ease;
+        }
+
+        .nav-links a:hover {
+            color: var(--accent);
+        }
+
+        .nav-links a:hover::after {
+            width: 100%;
+        }
+
+        .mobile-menu {
+            display: none;
+            font-size: 1.5rem;
+            cursor: pointer;
+        }
+
+        /* Hero Section */
+        .hero {
+            height: 100vh;
+            display: flex;
+            align-items: center;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .hero::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            right: 0;
+            width: 100%;
+            height: 100%;
+            background: radial-gradient(circle at 30% 50%, rgba(0, 255, 157, 0.1) 0%, transparent 50%);
+        }
+
+        .hero-content {
+            max-width: 700px;
+            z-index: 1;
+        }
+
+        .hero p {
+            font-size: 1.2rem;
+            margin-bottom: 30px;
+        }
+
+        /* יתרונות */
+        .benefits-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 30px;
+            margin-top: 50px;
+        }
+
+        .benefit-item {
+            text-align: center;
+            padding: 20px;
+        }
+
+        .benefit-icon {
+            font-size: 3rem;
+            color: var(--accent);
+            margin-bottom: 20px;
+        }
+
+        /* פלטפורמות */
+        .platforms-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 30px;
+            margin-top: 50px;
+        }
+
+        .platform-card {
+            text-align: center;
+            padding: 40px 20px;
+        }
+
+        .platform-icon {
+            font-size: 4rem;
+            color: var(--accent);
+            margin-bottom: 20px;
+        }
+
+        /* גלריית פרויקטים */
+        .projects-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 30px;
+            margin-top: 50px;
+        }
+
+        .project-card {
+            position: relative;
+            overflow: hidden;
+            border-radius: 15px;
+            height: 250px;
+        }
+
+        .project-img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            transition: transform 0.5s ease;
+        }
+
+        .project-card:hover .project-img {
+            transform: scale(1.1);
+        }
+
+        .project-overlay {
+            position: absolute;
+            bottom: 0;
+            right: 0;
+            width: 100%;
+            padding: 20px;
+            background: linear-gradient(transparent, rgba(10, 10, 10, 0.9));
+            transform: translateY(100%);
+            transition: transform 0.3s ease;
+        }
+
+        .project-card:hover .project-overlay {
+            transform: translateY(0);
+        }
+
+        /* המלצות */
+        .testimonials {
+            position: relative;
+        }
+
+        .testimonial-slider {
+            display: flex;
+            overflow-x: auto;
+            scroll-snap-type: x mandatory;
+            gap: 30px;
+            padding: 20px 0;
+            scrollbar-width: none;
+        }
+
+        .testimonial-slider::-webkit-scrollbar {
+            display: none;
+        }
+
+        .testimonial-card {
+            flex: 0 0 auto;
+            width: 300px;
+            scroll-snap-align: start;
+            padding: 30px;
+            text-align: center;
+        }
+
+        .client-img {
+            width: 80px;
+            height: 80px;
+            border-radius: 50%;
+            object-fit: cover;
+            margin: 0 auto 20px;
+            border: 3px solid var(--accent);
+        }
+
+        /* צור קשר */
+        .contact-container {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 50px;
+        }
+
+        .contact-info {
+            display: flex;
+            flex-direction: column;
+            gap: 20px;
+        }
+
+        .contact-item {
+            display: flex;
+            align-items: center;
+            gap: 15px;
+        }
+
+        .contact-icon {
+            font-size: 1.5rem;
+            color: var(--accent);
+        }
+
+        .contact-form {
+            display: flex;
+            flex-direction: column;
+            gap: 20px;
+        }
+
+        .form-group {
+            display: flex;
+            flex-direction: column;
+            gap: 8px;
+        }
+
+        .form-group label {
+            font-weight: 500;
+        }
+
+        .form-control {
+            padding: 12px 15px;
+            background: rgba(255, 255, 255, 0.05);
+            border: 1px solid rgba(255, 255, 255, 0.1);
+            border-radius: 8px;
+            color: var(--text);
+            font-size: 1rem;
+            transition: all 0.3s ease;
+        }
+
+        .form-control:focus {
+            outline: none;
+            border-color: var(--accent);
+            box-shadow: 0 0 0 2px rgba(0, 255, 157, 0.2);
+        }
+
+        textarea.form-control {
+            min-height: 150px;
+            resize: vertical;
+        }
+
+        /* פוטר */
+        footer {
+            background: var(--secondary);
+            padding: 50px 0 20px;
+        }
+
+        .footer-content {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 40px;
+            margin-bottom: 40px;
+        }
+
+        .footer-column h3 {
+            font-size: 1.3rem;
+            margin-bottom: 20px;
+            position: relative;
+            display: inline-block;
+        }
+
+        .footer-column h3::after {
+            content: '';
+            position: absolute;
+            bottom: -8px;
+            right: 0;
+            width: 40px;
+            height: 2px;
+            background: var(--accent);
+        }
+
+        .footer-links {
+            list-style: none;
+        }
+
+        .footer-links li {
+            margin-bottom: 10px;
+        }
+
+        .footer-links a {
+            color: var(--text-secondary);
+            text-decoration: none;
+            transition: color 0.3s ease;
+        }
+
+        .footer-links a:hover {
+            color: var(--accent);
+        }
+
+        .social-links {
+            display: flex;
+            gap: 15px;
+            margin-top: 20px;
+        }
+
+        .social-links a {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            width: 40px;
+            height: 40px;
+            border-radius: 50%;
+            background: rgba(255, 255, 255, 0.05);
+            color: var(--text);
+            text-decoration: none;
+            transition: all 0.3s ease;
+        }
+
+        .social-links a:hover {
+            background: var(--accent);
+            color: var(--primary);
+            transform: translateY(-3px);
+        }
+
+        .copyright {
+            text-align: center;
+            padding-top: 20px;
+            border-top: 1px solid rgba(255, 255, 255, 0.1);
+            color: var(--text-secondary);
+            font-size: 0.9rem;
+        }
+
+        /* דפים נפרדים */
+        .page {
+            display: none;
+            padding-top: 120px;
+            min-height: 100vh;
+        }
+
+        .page.active {
+            display: block;
+        }
+
+        /* ניהול */
+        .admin-panel {
+            background: var(--secondary);
+            padding: 30px;
+            border-radius: 15px;
+            margin-top: 30px;
+        }
+
+        .admin-actions {
+            display: flex;
+            gap: 15px;
+            margin-bottom: 30px;
+        }
+
+        .projects-management {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+            gap: 20px;
+        }
+
+        .project-management-card {
+            position: relative;
+        }
+
+        .project-actions {
+            position: absolute;
+            top: 10px;
+            left: 10px;
+            display: flex;
+            gap: 10px;
+        }
+
+        .project-actions button {
+            width: 35px;
+            height: 35px;
+            border-radius: 50%;
+            border: none;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            cursor: pointer;
+            transition: all 0.3s ease;
+        }
+
+        .edit-btn {
+            background: #ffc107;
+            color: #000;
+        }
+
+        .delete-btn {
+            background: #dc3545;
+            color: #fff;
+        }
+
+        /* טופס כניסה */
+        .login-form {
+            max-width: 400px;
+            margin: 100px auto;
+            padding: 40px;
+        }
+
+        /* רספונסיביות */
+        @media (max-width: 992px) {
+            h1 {
+                font-size: 2.8rem;
+            }
+            
+            h2 {
+                font-size: 2.2rem;
+            }
+            
+            .nav-links {
+                display: none;
+            }
+            
+            .mobile-menu {
+                display: block;
+            }
+            
+            .mobile-nav {
+                position: fixed;
+                top: 80px;
+                right: 0;
+                width: 100%;
+                background: var(--secondary);
+                flex-direction: column;
+                padding: 20px;
+                box-shadow: 0 10px 20px rgba(0, 0, 0, 0.3);
+                transform: translateY(-100%);
+                opacity: 0;
+                transition: all 0.3s ease;
+            }
+            
+            .mobile-nav.active {
+                transform: translateY(0);
+                opacity: 1;
+                display: flex;
+            }
+            
+            .mobile-nav li {
+                margin: 15px 0;
+            }
+        }
+
+        @media (max-width: 768px) {
+            h1 {
+                font-size: 2.2rem;
+            }
+            
+            h2 {
+                font-size: 1.8rem;
+            }
+            
+            section {
+                padding: 70px 0;
+            }
+            
+            .hero {
+                height: 80vh;
+            }
+        }
+
+        @media (max-width: 576px) {
+            h1 {
+                font-size: 1.8rem;
+            }
+            
+            .btn {
+                padding: 10px 20px;
+                font-size: 0.9rem;
+            }
+            
+            .card {
+                padding: 20px;
+            }
+        }
+
+        /* אנימציות */
+        @keyframes fadeIn {
+            from {
+                opacity: 0;
+                transform: translateY(20px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        .fade-in {
+            animation: fadeIn 0.8s ease forwards;
+        }
+
+        .delay-1 {
+            animation-delay: 0.2s;
+        }
+
+        .delay-2 {
+            animation-delay: 0.4s;
+        }
+
+        .delay-3 {
+            animation-delay: 0.6s;
+        }
+
+        /* אפקטים נוספים */
+        .glow {
+            text-shadow: 0 0 10px rgba(0, 255, 157, 0.5);
+        }
+
+        .pulse {
+            animation: pulse 2s infinite;
+        }
+
+        @keyframes pulse {
+            0% {
+                box-shadow: 0 0 0 0 rgba(0, 255, 157, 0.4);
+            }
+            70% {
+                box-shadow: 0 0 0 10px rgba(0, 255, 157, 0);
+            }
+            100% {
+                box-shadow: 0 0 0 0 rgba(0, 255, 157, 0);
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- ניווט -->
+    <header id="header">
+        <div class="container nav-container">
+            <a href="#" class="logo">Nexify</a>
+            <ul class="nav-links">
+                <li><a href="#home" class="nav-link">בית</a></li>
+                <li><a href="#platforms" class="nav-link">פלטפורמות</a></li>
+                <li><a href="#projects" class="nav-link">פרויקטים</a></li>
+                <li><a href="#testimonials" class="nav-link">המלצות</a></li>
+                <li><a href="#contact" class="nav-link">צור קשר</a></li>
+                <li><a href="#about" class="nav-link">אודות</a></li>
+                <li><a href="#admin" class="nav-link">ניהול</a></li>
+            </ul>
+            <div class="mobile-menu">
+                <i class="fas fa-bars"></i>
+            </div>
+        </div>
+        <ul class="mobile-nav">
+            <li><a href="#home" class="nav-link">בית</a></li>
+            <li><a href="#platforms" class="nav-link">פלטפורמות</a></li>
+            <li><a href="#projects" class="nav-link">פרויקטים</a></li>
+            <li><a href="#testimonials" class="nav-link">המלצות</a></li>
+            <li><a href="#contact" class="nav-link">צור קשר</a></li>
+            <li><a href="#about" class="nav-link">אודות</a></li>
+            <li><a href="#admin" class="nav-link">ניהול</a></li>
+        </ul>
+    </header>
+
+    <!-- עמוד ראשי -->
+    <main id="main-content">
+        <!-- Hero Section -->
+        <section id="home" class="hero">
+            <div class="container">
+                <div class="hero-content fade-in">
+                    <h1>Nexify – שנים של ניסיון בבניית אתרים עבור החברות הגדולות</h1>
+                    <p>בניית אתרים חכמה ומותאמת אישית – Shopify, WordPress, Wix ועוד. כל פרויקט מטופל בפרטים עד אחרון הפיקסלים.</p>
+                    <a href="#contact" class="btn btn-primary">לפרטים נוספים</a>
+                </div>
+            </div>
+        </section>
+
+        <!-- יתרונות -->
+        <section id="benefits">
+            <div class="container">
+                <h2>למה לבחור ב-Nexify?</h2>
+                <div class="benefits-grid">
+                    <div class="benefit-item card fade-in">
+                        <div class="benefit-icon">
+                            <i class="fas fa-bolt"></i>
+                        </div>
+                        <h3>מהירות</h3>
+                        <p>אתרים מהירים ואופטימליים לחוויית משתמש מעולה ו-SEO מיטבי</p>
+                    </div>
+                    <div class="benefit-item card fade-in delay-1">
+                        <div class="benefit-icon">
+                            <i class="fas fa-lightbulb"></i>
+                        </div>
+                        <h3>חדשנות</h3>
+                        <p>פתרונות טכנולוגיים מתקדמים ועדכניים לפי הסטנדרטים העדכניים ביותר</p>
+                    </div>
+                    <div class="benefit-item card fade-in delay-2">
+                        <div class="benefit-icon">
+                            <i class="fas fa-crown"></i>
+                        </div>
+                        <h3>פרימיום</h3>
+                        <p>איכות ללא פשרות, תשומת לב לפרטים הקטנים ביותר ותוצאה מושלמת</p>
+                    </div>
+                    <div class="benefit-item card fade-in delay-3">
+                        <div class="benefit-icon">
+                            <i class="fas fa-chart-line"></i>
+                        </div>
+                        <h3>ניסיון</h3>
+                        <p>עבודה עם החברות הגדולות בארץ ובעולם עם תיק עבודות מרשים</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- פלטפורמות -->
+        <section id="platforms">
+            <div class="container">
+                <h2>הפלטפורמות שלנו</h2>
+                <div class="platforms-grid">
+                    <div class="platform-card card fade-in">
+                        <div class="platform-icon">
+                            <i class="fab fa-shopify"></i>
+                        </div>
+                        <h3>Shopify</h3>
+                        <p>פתרונות מסחר אלקטרוני מתקדמים עם חוויית קניה מותאמת אישית</p>
+                        <a href="#shopify-page" class="btn platform-link" data-platform="shopify">לפרויקטים שלנו</a>
+                    </div>
+                    <div class="platform-card card fade-in delay-1">
+                        <div class="platform-icon">
+                            <i class="fab fa-wordpress"></i>
+                        </div>
+                        <h3>WordPress</h3>
+                        <p>אתרי תוכן ומערכות ניהול מתקדמות עם יכולות התאמה אישית מלאה</p>
+                        <a href="#wordpress-page" class="btn platform-link" data-platform="wordpress">לפרויקטים שלנו</a>
+                    </div>
+                    <div class="platform-card card fade-in delay-2">
+                        <div class="platform-icon">
+                            <i class="fab fa-wix"></i>
+                        </div>
+                        <h3>Wix</h3>
+                        <p>אתרים עם ממשק משתמש ידידותי ועיצובים ייחודיים ומודרניים</p>
+                        <a href="#wix-page" class="btn platform-link" data-platform="wix">לפרויקטים שלנו</a>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- פרויקטים -->
+        <section id="projects">
+            <div class="container">
+                <h2>פרויקטים נבחרים</h2>
+                <div class="projects-grid" id="featured-projects">
+                    <!-- פרויקטים יטענו כאן דרך JavaScript -->
+                </div>
+            </div>
+        </section>
+
+        <!-- המלצות -->
+        <section id="testimonials">
+            <div class="container">
+                <h2>מה הלקוחות אומרים?</h2>
+                <div class="testimonial-slider">
+                    <div class="testimonial-card card">
+                        <img src="https://randomuser.me/api/portraits/men/32.jpg" alt="לקוח" class="client-img">
+                        <h3>דניאל כהן</h3>
+                        <p class="client-role">מנכ"ל, TechSolutions</p>
+                        <p>"הצוות של Nexify בנה לנו אתר מדהים שהכפיל את כמות הלקוחות שלנו תוך חודשים ספורים. השירות המקצועי והמענה המהיר היו מעל לכל הציפיות."</p>
+                    </div>
+                    <div class="testimonial-card card">
+                        <img src="https://randomuser.me/api/portraits/women/44.jpg" alt="לקוחה" class="client-img">
+                        <h3>מיכל לוי</h3>
+                        <p class="client-role">בעלים, BoutiqueStyle</p>
+                        <p>"בחרנו ב-Nexify לבניית החנות המקוונת שלנו והתוצאה מדהימה. האתר מהיר, אינטואיטיבי ומרשים. המלצה חמה!"</p>
+                    </div>
+                    <div class="testimonial-card card">
+                        <img src="https://randomuser.me/api/portraits/men/67.jpg" alt="לקוח" class="client-img">
+                        <h3>יוסי פלד</h3>
+                        <p class="client-role">מנהל שיווק, GlobalTech</p>
+                        <p>"עבדנו עם Nexify על מספר פרויקטים והם תמיד מספקים מעבר לציפיות. המקצועיות, היצירתיות והאמינות שלהם הם מהטובים בשוק."</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- צור קשר -->
+        <section id="contact">
+            <div class="container">
+                <h2>צור קשר</h2>
+                <div class="contact-container">
+                    <div class="contact-info">
+                        <div class="contact-item">
+                            <div class="contact-icon">
+                                <i class="fas fa-map-marker-alt"></i>
+                            </div>
+                            <div>
+                                <h3>כתובת</h3>
+                                <p>רחוב הטכנולוגיה 15, תל אביב</p>
+                            </div>
+                        </div>
+                        <div class="contact-item">
+                            <div class="contact-icon">
+                                <i class="fas fa-phone"></i>
+                            </div>
+                            <div>
+                                <h3>טלפון</h3>
+                                <p>03-1234567</p>
+                            </div>
+                        </div>
+                        <div class="contact-item">
+                            <div class="contact-icon">
+                                <i class="fas fa-envelope"></i>
+                            </div>
+                            <div>
+                                <h3>אימייל</h3>
+                                <p>info@nexify.com</p>
+                            </div>
+                        </div>
+                        <div class="social-links">
+                            <a href="#"><i class="fab fa-facebook-f"></i></a>
+                            <a href="#"><i class="fab fa-twitter"></i></a>
+                            <a href="#"><i class="fab fa-linkedin-in"></i></a>
+                            <a href="#"><i class="fab fa-instagram"></i></a>
+                        </div>
+                    </div>
+                    <form class="contact-form card" id="contact-form">
+                        <div class="form-group">
+                            <label for="name">שם מלא</label>
+                            <input type="text" id="name" class="form-control" required>
+                        </div>
+                        <div class="form-group">
+                            <label for="email">אימייל</label>
+                            <input type="email" id="email" class="form-control" required>
+                        </div>
+                        <div class="form-group">
+                            <label for="subject">נושא</label>
+                            <input type="text" id="subject" class="form-control" required>
+                        </div>
+                        <div class="form-group">
+                            <label for="message">הודעה</label>
+                            <textarea id="message" class="form-control" required></textarea>
+                        </div>
+                        <button type="submit" class="btn btn-primary">שלח הודעה</button>
+                    </form>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <!-- דפים נפרדים -->
+    
+    <!-- דף Shopify -->
+    <section id="shopify-page" class="page">
+        <div class="container">
+            <h1>פרויקטי Shopify</h1>
+            <p>הצגת הפרויקטים שבוצעו בפלטפורמת Shopify</p>
+            <div class="projects-grid" id="shopify-projects">
+                <!-- פרויקטים יוטענו כאן דרך JavaScript -->
+            </div>
+        </div>
+    </section>
+
+    <!-- דף WordPress -->
+    <section id="wordpress-page" class="page">
+        <div class="container">
+            <h1>פרויקטי WordPress</h1>
+            <p>הצגת הפרויקטים שבוצעו בפלטפורמת WordPress</p>
+            <div class="projects-grid" id="wordpress-projects">
+                <!-- פרויקטים יוטענו כאן דרך JavaScript -->
+            </div>
+        </div>
+    </section>
+
+    <!-- דף Wix -->
+    <section id="wix-page" class="page">
+        <div class="container">
+            <h1>פרויקטי Wix</h1>
+            <p>הצגת הפרויקטים שבוצעו בפלטפורמת Wix</p>
+            <div class="projects-grid" id="wix-projects">
+                <!-- פרויקטים יוטענו כאן דרך JavaScript -->
+            </div>
+        </div>
+    </section>
+
+    <!-- דף אודות -->
+    <section id="about-page" class="page">
+        <div class="container">
+            <h1>אודותינו</h1>
+            <div class="about-content">
+                <div class="card">
+                    <h2>הסיפור שלנו</h2>
+                    <p>Nexify נוסדה בשנת 2015 עם חזון אחד - להביא את הטכנולוגיה המתקדמת ביותר לשירות עסקים קטנים, בינוניים וגדולים. מאז, צברנו ניסיון עם מאות פרויקטים וצוות המומחים שלנו ממשיך להתפתח ולהתעדכן עם הטכנולוגיות העדכניות ביותר.</p>
+                    <p>אנו מאמינים שבניית אתר אינה רק יצירת נוכחות דיגיטלית, אלא בניית חוויה שלמה עבור הלקוחות שלכם.</p>
+                </div>
+                <div class="card">
+                    <h2>הצוות שלנו</h2>
+                    <p>צוות Nexify מורכב ממפתחים, מעצבים, ואנשי שיווק עם ניסיון מצטבר של למעלה מ-50 שנה בתחום. כל אחד מחברי הצוות מביא איתו מומחיות ייחודית ותשוקה אמיתית ליצור אתרים יוצאי דופן.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- דף ניהול -->
+    <section id="admin-page" class="page">
+        <div class="container">
+            <div id="admin-login-form" class="login-form card">
+                <h2>כניסת מנהל</h2>
+                <form id="loginForm">
+                    <div class="form-group">
+                        <label for="admin-password">סיסמה</label>
+                        <input type="password" id="admin-password" class="form-control" required>
+                    </div>
+                    <button type="submit" class="btn btn-primary">כניסה</button>
+                </form>
+            </div>
+            <div id="admin-panel" class="admin-panel" style="display: none;">
+                <h2>פאנל ניהול</h2>
+                <div class="admin-actions">
+                    <button class="btn" id="add-project-btn">הוסף פרויקט חדש</button>
+                    <button class="btn" id="logout-btn">יציאה</button>
+                </div>
+                <div id="project-form-container" style="display: none;">
+                    <h3>הוספת/עריכת פרויקט</h3>
+                    <form id="project-form" class="card">
+                        <div class="form-group">
+                            <label for="project-platform">פלטפורמה</label>
+                            <select id="project-platform" class="form-control" required>
+                                <option value="shopify">Shopify</option>
+                                <option value="wordpress">WordPress</option>
+                                <option value="wix">Wix</option>
+                            </select>
+                        </div>
+                        <div class="form-group">
+                            <label for="project-title">כותרת</label>
+                            <input type="text" id="project-title" class="form-control" required>
+                        </div>
+                        <div class="form-group">
+                            <label for="project-description">תיאור</label>
+                            <textarea id="project-description" class="form-control" required></textarea>
+                        </div>
+                        <div class="form-group">
+                            <label for="project-image">קישור לתמונה</label>
+                            <input type="text" id="project-image" class="form-control" required>
+                        </div>
+                        <div class="form-group">
+                            <label for="project-date">תאריך</label>
+                            <input type="date" id="project-date" class="form-control" required>
+                        </div>
+                        <button type="submit" class="btn btn-primary">שמור</button>
+                        <button type="button" class="btn" id="cancel-project-btn">ביטול</button>
+                    </form>
+                </div>
+                <h3>ניהול פרויקטים</h3>
+                <div class="projects-management" id="admin-projects">
+                    <!-- פרויקטים לניהול יוטענו כאן -->
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- פוטר -->
+    <footer>
+        <div class="container">
+            <div class="footer-content">
+                <div class="footer-column">
+                    <h3>Nexify</h3>
+                    <p>חברת בניית אתרים מובילה עם ניסיון של שנים בעבודה עם החברות הגדולות בארץ ובעולם.</p>
+                    <div class="social-links">
+                        <a href="#"><i class="fab fa-facebook-f"></i></a>
+                        <a href="#"><i class="fab fa-twitter"></i></a>
+                        <a href="#"><i class="fab fa-linkedin-in"></i></a>
+                        <a href="#"><i class="fab fa-instagram"></i></a>
+                    </div>
+                </div>
+                <div class="footer-column">
+                    <h3>קישורים מהירים</h3>
+                    <ul class="footer-links">
+                        <li><a href="#home">בית</a></li>
+                        <li><a href="#platforms">פלטפורמות</a></li>
+                        <li><a href="#projects">פרויקטים</a></li>
+                        <li><a href="#testimonials">המלצות</a></li>
+                        <li><a href="#contact">צור קשר</a></li>
+                    </ul>
+                </div>
+                <div class="footer-column">
+                    <h3>שירותים</h3>
+                    <ul class="footer-links">
+                        <li><a href="#shopify-page">בניית אתרי Shopify</a></li>
+                        <li><a href="#wordpress-page">בניית אתרי WordPress</a></li>
+                        <li><a href="#wix-page">בניית אתרי Wix</a></li>
+                        <li><a href="#">אחסון אתרים</a></li>
+                        <li><a href="#">קידום אתרים (SEO)</a></li>
+                    </ul>
+                </div>
+                <div class="footer-column">
+                    <h3>צור קשר</h3>
+                    <ul class="footer-links">
+                        <li><i class="fas fa-map-marker-alt"></i> רחוב הטכנולוגיה 15, תל אביב</li>
+                        <li><i class="fas fa-phone"></i> 03-1234567</li>
+                        <li><i class="fas fa-envelope"></i> info@nexify.com</li>
+                    </ul>
+                </div>
+            </div>
+            <div class="copyright">
+                <p>© 2023 Nexify. כל הזכויות שמורות.</p>
+            </div>
+        </div>
+    </footer>
+
+    <script>
+        // נתונים ראשוניים
+        const initialProjects = {
+            shopify: [
+                {
+                    id: 1,
+                    title: "חנות אלקטרוניקה מתקדמת",
+                    description: "חנות אלקטרוניקה עם מערכת ניהול מלאי מתקדמת וחוויית קניה מותאמת אישית.",
+                    image: "https://images.unsplash.com/photo-1556742049-0cfed4f6a45d?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=1170&q=80",
+                    date: "2023-05-15"
+                },
+                {
+                    id: 2,
+                    title: "בוטיק אופנה יוקרתי",
+                    description: "אתר בוטיק אופנה עם עיצוב מינימליסטי ומערכת המלצות חכמה למוצרים.",
+                    image: "https://images.unsplash.com/photo-1441986300917-64674bd600d8?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=1170&q=80",
+                    date: "2023-03-22"
+                }
+            ],
+            wordpress: [
+                {
+                    id: 1,
+                    title: "אתר חדשות טכנולוגי",
+                    description: "אתר תוכן טכנולוגי עם מערכת ניהול תוכן מתקדמת ועיצוב רספונסיבי.",
+                    image: "https://images.unsplash.com/photo-1504711434969-e33886168f5c?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=1170&q=80",
+                    date: "2023-06-10"
+                },
+                {
+                    id: 2,
+                    title: "פורטל לימודים מקוון",
+                    description: "פלטפורמת לימודים דיגיטלית עם מערכת ניהול קורסים ותכנים מתקדמת.",
+                    image: "https://images.unsplash.com/photo-1501504905252-473c47e087f8?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=1074&q=80",
+                    date: "2023-04-05"
+                }
+            ],
+            wix: [
+                {
+                    id: 1,
+                    title: "אתר מסעדה יוקרתית",
+                    description: "אתר תדמית למסעדה יוקרתית עם תפריט דיגיטלי ומערכת הזמנות מקוונת.",
+                    image: "https://images.unsplash.com/photo-1517248135467-4c7edcad34c4?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=1170&q=80",
+                    date: "2023-07-18"
+                },
+                {
+                    id: 2,
+                    title: "פורטל נדל\"ן מתקדם",
+                    description: "אתר נדל\"ן עם גלריית נכסים מתקדמת ומערכת סינון חכמה.",
+                    image: "https://images.unsplash.com/photo-1560518883-ce09059eeffa?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=1073&q=80",
+                    date: "2023-02-14"
+                }
+            ]
+        };
+
+        // אתחול האתר
+        document.addEventListener('DOMContentLoaded', function() {
+            // טעינת נתונים מ-localStorage או שימוש בנתונים ראשוניים
+            loadProjectsData();
+            
+            // הצגת פרויקטים נבחרים בעמוד הראשי
+            displayFeaturedProjects();
+            
+            // אתחול ניווט
+            initNavigation();
+            
+            // אתחול טופס יצירת קשר
+            initContactForm();
+            
+            // אתחול מערכת הניהול
+            initAdminSystem();
+            
+            // אתחול גלילת header
+            initHeaderScroll();
+            
+            // אתחול תפריט מובייל
+            initMobileMenu();
+        });
+
+        // פונקציות לטעינת וניהול נתונים
+        function loadProjectsData() {
+            if (!localStorage.getItem('nexify-projects')) {
+                localStorage.setItem('nexify-projects', JSON.stringify(initialProjects));
+            }
+        }
+
+        function getProjects() {
+            return JSON.parse(localStorage.getItem('nexify-projects'));
+        }
+
+        function saveProjects(projects) {
+            localStorage.setItem('nexify-projects', JSON.stringify(projects));
+        }
+
+        // הצגת פרויקטים נבחרים
+        function displayFeaturedProjects() {
+            const projects = getProjects();
+            const featuredContainer = document.getElementById('featured-projects');
+            
+            // איסוף 3 פרויקטים מכל הפלטפורמות
+            let featuredProjects = [];
+            Object.values(projects).forEach(platformProjects => {
+                featuredProjects = featuredProjects.concat(platformProjects.slice(0, 2));
+            });
+            
+            // ערבוב והצגת 6 פרויקטים
+            featuredProjects = shuffleArray(featuredProjects).slice(0, 6);
+            
+            featuredContainer.innerHTML = '';
+            featuredProjects.forEach(project => {
+                const projectElement = createProjectElement(project);
+                featuredContainer.appendChild(projectElement);
+            });
+        }
+
+        function createProjectElement(project) {
+            const projectDiv = document.createElement('div');
+            projectDiv.className = 'project-card card fade-in';
+            
+            projectDiv.innerHTML = `
+                <img src="${project.image}" alt="${project.title}" class="project-img">
+                <div class="project-overlay">
+                    <h3>${project.title}</h3>
+                    <p>${project.description}</p>
+                </div>
+            `;
+            
+            return projectDiv;
+        }
+
+        // ערבוב מערך
+        function shuffleArray(array) {
+            const newArray = [...array];
+            for (let i = newArray.length - 1; i > 0; i--) {
+                const j = Math.floor(Math.random() * (i + 1));
+                [newArray[i], newArray[j]] = [newArray[j], newArray[i]];
+            }
+            return newArray;
+        }
+
+        // ניהול ניווט
+        function initNavigation() {
+            // טיפול בלחיצה על קישורים
+            document.querySelectorAll('.nav-link, .platform-link').forEach(link => {
+                link.addEventListener('click', function(e) {
+                    e.preventDefault();
+                    const targetId = this.getAttribute('href').substring(1);
+                    
+                    if (targetId.includes('-page')) {
+                        // מעבר לדפים נפרדים
+                        showPage(targetId);
+                    } else {
+                        // מעבר לסעיפים בעמוד הראשי
+                        scrollToSection(targetId);
+                    }
+                    
+                    // סגירת תפריט מובייל אם פתוח
+                    document.querySelector('.mobile-nav').classList.remove('active');
+                });
+            });
+            
+            // טיפול בשינוי hash (לשיתוף קישורים)
+            window.addEventListener('hashchange', function() {
+                const hash = window.location.hash.substring(1);
+                if (hash && hash.includes('-page')) {
+                    showPage(hash);
+                }
+            });
+        }
+
+        function scrollToSection(sectionId) {
+            const section = document.getElementById(sectionId);
+            if (section) {
+                window.scrollTo({
+                    top: section.offsetTop - 100,
+                    behavior: 'smooth'
+                });
+            }
+        }
+
+        function showPage(pageId) {
+            // הסתרת כל הדפים
+            document.querySelectorAll('.page').forEach(page => {
+                page.classList.remove('active');
+            });
+            
+            // הסתרת התוכן הראשי
+            document.getElementById('main-content').style.display = 'none';
+            
+            // הצגת הדף המבוקש
+            const targetPage = document.getElementById(pageId);
+            if (targetPage) {
+                targetPage.classList.add('active');
+                
+                // אם זה דף פלטפורמה, טען את הפרויקטים המתאימים
+                if (pageId.includes('-page')) {
+                    const platform = pageId.replace('-page', '');
+                    loadPlatformProjects(platform);
+                }
+                
+                // גלילה לראש הדף
+                window.scrollTo(0, 0);
+            }
+        }
+
+        // טעינת פרויקטים לפי פלטפורמה
+        function loadPlatformProjects(platform) {
+            const projects = getProjects();
+            const platformProjects = projects[platform] || [];
+            const container = document.getElementById(`${platform}-projects`);
+            
+            container.innerHTML = '';
+            platformProjects.forEach(project => {
+                const projectElement = createProjectElement(project);
+                container.appendChild(projectElement);
+            });
+        }
+
+        // טופס יצירת קשר
+        function initContactForm() {
+            const contactForm = document.getElementById('contact-form');
+            
+            contactForm.addEventListener('submit', function(e) {
+                e.preventDefault();
+                
+                // איסוף נתונים מהטופס
+                const formData = {
+                    name: document.getElementById('name').value,
+                    email: document.getElementById('email').value,
+                    subject: document.getElementById('subject').value,
+                    message: document.getElementById('message').value,
+                    timestamp: new Date().toISOString()
+                };
+                
+                // שמירת הפניה ב-localStorage
+                saveContact(formData);
+                
+                // הודעת הצלחה
+                alert('תודה על פנייתך! נחזור אליך בהקדם.');
+                
+                // איפוס הטופס
+                contactForm.reset();
+            });
+        }
+
+        function saveContact(contact) {
+            let contacts = JSON.parse(localStorage.getItem('nexify-contacts')) || [];
+            contacts.push(contact);
+            localStorage.setItem('nexify-contacts', JSON.stringify(contacts));
+        }
+
+        // מערכת ניהול
+        function initAdminSystem() {
+            const loginForm = document.getElementById('loginForm');
+            const adminPanel = document.getElementById('admin-panel');
+            const loginFormContainer = document.getElementById('admin-login-form');
+            
+            // בדיקה אם המשתמש כבר מחובר
+            if (localStorage.getItem('nexify-admin-loggedin') === 'true') {
+                showAdminPanel();
+            }
+            
+            // טיפול בטופס התחברות
+            loginForm.addEventListener('submit', function(e) {
+                e.preventDefault();
+                
+                const password = document.getElementById('admin-password').value;
+                
+                if (password === '3277') {
+                    localStorage.setItem('nexify-admin-loggedin', 'true');
+                    showAdminPanel();
+                } else {
+                    alert('סיסמה לא נכונה!');
+                }
+            });
+            
+            // יציאה מהמערכת
+            document.getElementById('logout-btn').addEventListener('click', function() {
+                localStorage.removeItem('nexify-admin-loggedin');
+                adminPanel.style.display = 'none';
+                loginFormContainer.style.display = 'block';
+                document.getElementById('project-form-container').style.display = 'none';
+            });
+            
+            // הוספת פרויקט חדש
+            document.getElementById('add-project-btn').addEventListener('click', function() {
+                showProjectForm();
+            });
+            
+            // ביטול הוספת/עריכת פרויקט
+            document.getElementById('cancel-project-btn').addEventListener('click', function() {
+                document.getElementById('project-form-container').style.display = 'none';
+                document.getElementById('project-form').reset();
+            });
+            
+            // שמירת פרויקט
+            document.getElementById('project-form').addEventListener('submit', function(e) {
+                e.preventDefault();
+                saveProject();
+            });
+            
+            // טעינת פרויקטים לניהול
+            loadAdminProjects();
+        }
+
+        function showAdminPanel() {
+            document.getElementById('admin-login-form').style.display = 'none';
+            document.getElementById('admin-panel').style.display = 'block';
+            loadAdminProjects();
+        }
+
+        function loadAdminProjects() {
+            const projects = getProjects();
+            const adminContainer = document.getElementById('admin-projects');
+            
+            adminContainer.innerHTML = '';
+            
+            Object.keys(projects).forEach(platform => {
+                projects[platform].forEach(project => {
+                    const projectElement = createAdminProjectElement(project, platform);
+                    adminContainer.appendChild(projectElement);
+                });
+            });
+        }
+
+        function createAdminProjectElement(project, platform) {
+            const projectDiv = document.createElement('div');
+            projectDiv.className = 'project-management-card card';
+            
+            projectDiv.innerHTML = `
+                <div class="project-actions">
+                    <button class="edit-btn" data-id="${project.id}" data-platform="${platform}">
+                        <i class="fas fa-edit"></i>
+                    </button>
+                    <button class="delete-btn" data-id="${project.id}" data-platform="${platform}">
+                        <i class="fas fa-trash"></i>
+                    </button>
+                </div>
+                <img src="${project.image}" alt="${project.title}" style="width: 100%; height: 150px; object-fit: cover; border-radius: 8px;">
+                <h3>${project.title}</h3>
+                <p>${project.description}</p>
+                <p><strong>פלטפורמה:</strong> ${platform}</p>
+                <p><strong>תאריך:</strong> ${formatDate(project.date)}</p>
+            `;
+            
+            // הוספת אירועים לכפתורים
+            projectDiv.querySelector('.edit-btn').addEventListener('click', function() {
+                editProject(project.id, platform);
+            });
+            
+            projectDiv.querySelector('.delete-btn').addEventListener('click', function() {
+                deleteProject(project.id, platform);
+            });
+            
+            return projectDiv;
+        }
+
+        function showProjectForm(project = null) {
+            const formContainer = document.getElementById('project-form-container');
+            const form = document.getElementById('project-form');
+            
+            if (project) {
+                // מצב עריכה - מילוי הטופס עם נתוני הפרויקט
+                document.getElementById('project-platform').value = project.platform;
+                document.getElementById('project-title').value = project.title;
+                document.getElementById('project-description').value = project.description;
+                document.getElementById('project-image').value = project.image;
+                document.getElementById('project-date').value = project.date;
+                
+                // שמירת מזהה הפרויקט לעריכה
+                form.dataset.editingId = project.id;
+                form.dataset.editingPlatform = project.platform;
+            } else {
+                // מצב הוספה - איפוס הטופס
+                form.reset();
+                delete form.dataset.editingId;
+                delete form.dataset.editingPlatform;
+            }
+            
+            formContainer.style.display = 'block';
+        }
+
+        function saveProject() {
+            const form = document.getElementById('project-form');
+            const projects = getProjects();
+            
+            const projectData = {
+                id: form.dataset.editingId ? parseInt(form.dataset.editingId) : Date.now(),
+                title: document.getElementById('project-title').value,
+                description: document.getElementById('project-description').value,
+                image: document.getElementById('project-image').value,
+                date: document.getElementById('project-date').value
+            };
+            
+            const platform = document.getElementById('project-platform').value;
+            
+            if (form.dataset.editingId) {
+                // עריכת פרויקט קיים
+                const editingPlatform = form.dataset.editingPlatform;
+                const projectIndex = projects[editingPlatform].findIndex(p => p.id === parseInt(form.dataset.editingId));
+                
+                if (projectIndex !== -1) {
+                    // אם שינינו פלטפורמה, נמחק מהישן ונוסיף לחדש
+                    if (editingPlatform !== platform) {
+                        projects[editingPlatform].splice(projectIndex, 1);
+                        projects[platform].push(projectData);
+                    } else {
+                        // אם נשארנו באותה פלטפורמה, נעדכן במקום
+                        projects[platform][projectIndex] = projectData;
+                    }
+                }
+            } else {
+                // הוספת פרויקט חדש
+                if (!projects[platform]) {
+                    projects[platform] = [];
+                }
+                projects[platform].push(projectData);
+            }
+            
+            // שמירת השינויים
+            saveProjects(projects);
+            
+            // רענון התצוגה
+            loadAdminProjects();
+            displayFeaturedProjects();
+            
+            // הסתרת הטופס
+            document.getElementById('project-form-container').style.display = 'none';
+            form.reset();
+            
+            alert('הפרויקט נשמר בהצלחה!');
+        }
+
+        function editProject(projectId, platform) {
+            const projects = getProjects();
+            const project = projects[platform].find(p => p.id === projectId);
+            
+            if (project) {
+                project.platform = platform;
+                showProjectForm(project);
+            }
+        }
+
+        function deleteProject(projectId, platform) {
+            if (confirm('האם אתה בטוח שברצונך למחוק פרויקט זה?')) {
+                const projects = getProjects();
+                projects[platform] = projects[platform].filter(p => p.id !== projectId);
+                
+                saveProjects(projects);
+                loadAdminProjects();
+                displayFeaturedProjects();
+                
+                alert('הפרויקט נמחק בהצלחה!');
+            }
+        }
+
+        function formatDate(dateString) {
+            const options = { year: 'numeric', month: 'long', day: 'numeric' };
+            return new Date(dateString).toLocaleDateString('he-IL', options);
+        }
+
+        // גלילת header
+        function initHeaderScroll() {
+            window.addEventListener('scroll', function() {
+                const header = document.getElementById('header');
+                if (window.scrollY > 100) {
+                    header.classList.add('scrolled');
+                } else {
+                    header.classList.remove('scrolled');
+                }
+            });
+        }
+
+        // תפריט מובייל
+        function initMobileMenu() {
+            const mobileMenuBtn = document.querySelector('.mobile-menu');
+            const mobileNav = document.querySelector('.mobile-nav');
+            
+            mobileMenuBtn.addEventListener('click', function() {
+                mobileNav.classList.toggle('active');
+            });
+            
+            // סגירת תפריט מובייל בלחיצה על קישור
+            document.querySelectorAll('.mobile-nav a').forEach(link => {
+                link.addEventListener('click', function() {
+                    mobileNav.classList.remove('active');
+                });
+            });
+        }
+    </script>
+</body>
+</html>
